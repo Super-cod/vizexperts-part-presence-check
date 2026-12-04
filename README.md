@@ -61,7 +61,7 @@ See `out/BG_00.json`, `out/BG_00_panel.jpg`.
 | top TestImage | top-right bolt missing | top-right washer/nut found absent, but several false ABSENT on other bolts (camera pose differs from the CAD view) |
 | top TestImage2, 3 | all 5 front bolts present | mostly PRESENT/UNCERTAIN, a few false ABSENT on washers and `slanted_plate` |
 
-Panels and JSON for every run are in `out/set1_top/` and `out/set2_TestCase2/`.
+Panels and JSON for every run are in `out/top_set/` and `out/TestCase2/`.
 
 ## Limits
 
