@@ -3,105 +3,110 @@
     "name": "side_cover",
     "stencil": 1,
     "cad_pixels": 4491,
-    "score": 0.822,
-    "median_edge_dist_px": 5.0,
-    "status": "PRESENT"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "box",
     "stencil": 2,
     "cad_pixels": 2792796,
-    "score": 0.743,
-    "median_edge_dist_px": 7.0,
-    "status": "PRESENT"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "slanted_plate",
     "stencil": 3,
     "cad_pixels": 373,
-    "score": 0.496,
-    "median_edge_dist_px": 14.4,
-    "status": "ABSENT"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "small_washer_2",
     "stencil": 4,
     "cad_pixels": 726,
-    "score": 0.601,
-    "median_edge_dist_px": 11.8,
-    "status": "UNCERTAIN"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "small_washer_1",
     "stencil": 5,
     "cad_pixels": 574,
-    "score": 0.492,
-    "median_edge_dist_px": 14.4,
-    "status": "ABSENT"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "large_washer_5",
     "stencil": 6,
     "cad_pixels": 15389,
-    "score": 0.66,
-    "median_edge_dist_px": 10.4,
-    "status": "UNCERTAIN"
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+    "score": 0.752,
+    "contrast": 43.3,
+    "status": "PRESENT"
   },
   {
     "name": "large_washer_4",
     "stencil": 7,
     "cad_pixels": 25169,
-    "score": 0.575,
-    "median_edge_dist_px": 11.6,
-    "status": "UNCERTAIN"
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+    "score": 0.525,
+    "contrast": 25.0,
+    "status": "PRESENT"
   },
   {
     "name": "large_washer_3",
     "stencil": 8,
     "cad_pixels": 14753,
-    "score": 0.723,
-    "median_edge_dist_px": 9.2,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+    "score": 0.567,
+    "contrast": 30.7,
     "status": "PRESENT"
   },
   {
     "name": "large_washer_2",
     "stencil": 9,
     "cad_pixels": 18481,
-    "score": 0.581,
-    "median_edge_dist_px": 11.6,
-    "status": "UNCERTAIN"
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+    "score": 0.772,
+    "contrast": 29.4,
+    "status": "PRESENT"
   },
   {
     "name": "large_washer_1",
     "stencil": 10,
     "cad_pixels": 25376,
-    "score": 0.755,
-    "median_edge_dist_px": 10.6,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+    "score": 0.652,
+    "contrast": 52.8,
     "status": "PRESENT"
   },
   {
     "name": "M10_nuts_5",
     "stencil": 11,
     "cad_pixels": 310,
-    "score": 0.587,
-    "median_edge_dist_px": 11.2,
-    "status": "UNCERTAIN"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "M10_nuts_4",
     "stencil": 12,
     "cad_pixels": 227,
-    "score": 0.66,
-    "median_edge_dist_px": 8.4,
-    "status": "UNCERTAIN"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "M10_nuts_3",
     "stencil": 13,
     "cad_pixels": 214,
-    "score": 0.602,
-    "median_edge_dist_px": 11.4,
-    "status": "UNCERTAIN"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "M10_nuts_2",
@@ -121,16 +126,18 @@
     "name": "M8_nuts_3",
     "stencil": 16,
     "cad_pixels": 7254,
-    "score": 0.676,
-    "median_edge_dist_px": 9.8,
-    "status": "UNCERTAIN"
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+    "score": 0.751,
+    "contrast": 52.8,
+    "status": "PRESENT"
   },
   {
     "name": "M8_nuts_6",
     "stencil": 17,
     "cad_pixels": 288,
-    "score": 0.713,
-    "median_edge_dist_px": 9.8,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+    "score": 0.652,
+    "contrast": 52.8,
     "status": "PRESENT"
   },
   {
@@ -151,9 +158,9 @@
     "name": "M8_nuts_1",
     "stencil": 20,
     "cad_pixels": 409,
-    "score": 0.564,
-    "median_edge_dist_px": 12.4,
-    "status": "UNCERTAIN"
+    "status": "NOT_JUDGED",
+    "score": null,
+    "note": "structural part or hidden behind/under a fastener"
   },
   {
     "name": "M8_nuts_2",
@@ -166,48 +173,54 @@
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
     "stencil": 22,
     "cad_pixels": 23492,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.019",
     "score": 0.567,
-    "median_edge_dist_px": 12.2,
-    "status": "UNCERTAIN"
+    "contrast": 30.7,
+    "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
     "stencil": 23,
     "cad_pixels": 26783,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.020",
     "score": 0.772,
-    "median_edge_dist_px": 7.2,
+    "contrast": 29.4,
     "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
     "stencil": 24,
     "cad_pixels": 33627,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.021",
     "score": 0.652,
-    "median_edge_dist_px": 10.3,
-    "status": "UNCERTAIN"
+    "contrast": 52.8,
+    "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
     "stencil": 25,
     "cad_pixels": 31179,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.017",
     "score": 0.525,
-    "median_edge_dist_px": 13.4,
-    "status": "UNCERTAIN"
+    "contrast": 25.0,
+    "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
     "stencil": 26,
     "cad_pixels": 21485,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.018",
     "score": 0.752,
-    "median_edge_dist_px": 7.3,
+    "contrast": 43.3,
     "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
     "stencil": 27,
     "cad_pixels": 2985,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.003",
     "score": 1.0,
-    "median_edge_dist_px": 2.8,
+    "contrast": 131.2,
     "status": "PRESENT"
   },
   {
@@ -242,8 +255,9 @@
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
     "stencil": 32,
     "cad_pixels": 5797,
+    "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.028",
     "score": 0.751,
-    "median_edge_dist_px": 8.6,
+    "contrast": 52.8,
     "status": "PRESENT"
   }
 ]

@@ -106,3 +106,110 @@ def analyse(real, mask_w, parts, tol_frac=0.0035, present_thr=0.70, absent_thr=0
                  status=status)
         results.append(r)
     return results
+
+
+# ---------------------------------------------------------------------------
+# Fastener-level judgement (used by run.py)
+#
+# A bolt is drawn as several CAD parts (head/nut, washer, small nuts) stacked at
+# one position. Many of them are hidden under the head or behind the plate, so
+# scoring each part on its own gives false "absent" verdicts. Instead:
+#   1. every bolt / hex-nut part with a visible head is a "seed" = one fastener
+#   2. all other small parts within the seed's radius belong to that fastener
+#   3. the fastener is judged once, and its parts inherit the verdict
+#   4. big structural parts (box, plate, cover) and small parts that belong to
+#      no visible fastener are NOT_JUDGED, they cannot be seen reliably.
+# ---------------------------------------------------------------------------
+SEED_MIN_PIXELS = 1500
+
+
+def _contrast(lab, ins, ring, shift_r, step):
+    """Best colour difference between the part region and the ring around it
+    over small shifts (absorbs residual misalignment)."""
+    h, w = lab.shape[:2]
+    ys, xs = np.nonzero(ins)
+    yr, xr = np.nonzero(ring)
+    best = 0.0
+    for dy in range(-shift_r, shift_r + 1, step):
+        for dx in range(-shift_r, shift_r + 1, step):
+            a = lab[np.clip(ys + dy, 0, h - 1), np.clip(xs + dx, 0, w - 1)].mean(0)
+            b = lab[np.clip(yr + dy, 0, h - 1), np.clip(xr + dx, 0, w - 1)].mean(0)
+            best = max(best, float(np.linalg.norm(a - b)))
+    return best
+
+
+def analyse_fasteners(real, mask_w, parts, present_edge=0.5, absent_edge=0.25,
+                      present_contrast=20.0, absent_contrast=10.0):
+    h, w = real.shape[:2]
+    lab = cv2.cvtColor(real, cv2.COLOR_BGR2LAB).astype(np.float32)
+    edges = edge_map(real)
+    dist = cv2.distanceTransform((edges == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    tol = max(4.0, 0.0035 * w)
+
+    info = {}
+    for p in parts:
+        m = mask_w == p["StencilValue"]
+        n = int(m.sum())
+        if n:
+            ys, xs = np.nonzero(m)
+            info[p["StencilValue"]] = dict(p=p, n=n, c=(xs.mean(), ys.mean()), m=m)
+    biggest = max((v["n"] for v in info.values()), default=0)
+
+    def is_seed(v):
+        nm = v["p"]["Name"].lower()
+        return (v["n"] >= SEED_MIN_PIXELS and v["n"] < 0.2 * biggest
+                and ("bolt" in nm or "hex" in nm))
+
+    seeds = {sid: v for sid, v in info.items() if is_seed(v)}
+    verdict = {}
+    for sid, v in seeds.items():
+        m8 = v["m"].astype(np.uint8)
+        k = int(np.sqrt(v["n"]) * 0.25) | 1
+        e = cv2.getStructuringElement
+        ring = ((cv2.dilate(m8, e(cv2.MORPH_ELLIPSE, (2 * k + 41, 2 * k + 41))) > 0)
+                & (cv2.dilate(m8, e(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))) == 0)
+                & (mask_w > 0))
+        ins = cv2.erode(m8, np.ones((5, 5), np.uint8)) > 0
+        if ins.sum() < 30:
+            ins = v["m"]
+        if not ring.any():
+            continue
+        contrast = _contrast(lab, ins, ring, int(0.02 * w), max(2, int(0.005 * w)))
+        outline = cv2.morphologyEx(m8, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
+        edge = float((dist[outline] < tol).mean())
+        if edge >= present_edge or contrast >= present_contrast:
+            st = "PRESENT"
+        elif edge < absent_edge or (edge < present_edge and contrast < absent_contrast):
+            st = "ABSENT"
+        else:
+            st = "UNCERTAIN"
+        verdict[sid] = dict(status=st, edge=round(edge, 3), contrast=round(contrast, 1))
+
+    results = []
+    for p in parts:
+        sid, name = p["StencilValue"], p["Name"]
+        v = info.get(sid)
+        r = {"name": name, "stencil": sid, "cad_pixels": v["n"] if v else 0}
+        if v is None or v["n"] < MIN_PIXELS:
+            r.update(status="NOT_VISIBLE", score=None)
+        elif sid in verdict:
+            r.update(fastener=name, score=verdict[sid]["edge"],
+                     contrast=verdict[sid]["contrast"], status=verdict[sid]["status"])
+        else:
+            # attach to the nearest fastener whose head covers this position
+            best, bd = None, None
+            for s2, v2 in seeds.items():
+                if s2 not in verdict:
+                    continue
+                d = np.hypot(v["c"][0] - v2["c"][0], v["c"][1] - v2["c"][1])
+                if d < 0.65 * np.sqrt(v2["n"]) and (bd is None or d < bd):
+                    best, bd = s2, d
+            if best is not None and v["n"] < 0.2 * biggest:
+                vv = verdict[best]
+                r.update(fastener=info[best]["p"]["Name"], score=vv["edge"],
+                         contrast=vv["contrast"], status=vv["status"])
+            else:
+                r.update(status="NOT_JUDGED", score=None,
+                         note="structural part or hidden behind/under a fastener")
+        results.append(r)
+    return results

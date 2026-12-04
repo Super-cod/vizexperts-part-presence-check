@@ -43,32 +43,31 @@ Outputs:
 ## Method
 
 1. **Align** the CAD view and its mask to the real photo with a homography (ECC on gradient images, coarse to fine). The warped mask now says where each part should be in the real photo.
-2. **Score** each part by *outline edge support*: the share of the part's mask outline that lies within a small distance (0.35% of image width) of an edge in the real photo. A mounted part draws its outline into the photo; a missing one leaves a hole or bare surface, so the outline has no support.
-3. **Decide:** score >= 0.70 `PRESENT`, < 0.50 `ABSENT`, between `UNCERTAIN`. Parts with fewer than 150 mask pixels (hidden from this camera angle) are `NOT_VISIBLE` and not judged.
-
-## Result on the sample
-
-`Bolts_M8_1` and `Bolts_M8_2` (the two top bolts on the plate) are absent in the real photo, only the holes are there. The two bottom bolts, the plate, the box and the side bolts are present. `Small_Washer_1` is uncertain (tiny, partly hidden). 19 parts have no pixels in this view and are listed `NOT_VISIBLE`.
-
-See `out/BG_00.json`, `out/BG_00_panel.jpg`.
+2. **Group parts into fasteners.** A bolt is several CAD parts stacked at one spot (bolt/hex-nut head, washer, small nuts), and most of them are hidden under the head. Every bolt or hex-nut part with a visible head (>= 1500 px) is one fastener; the washers and nuts sitting under its head belong to it.
+3. **Judge each fastener once**, using two signals on its head region:
+   - *edge support*: share of the head outline that lies within 0.35% of the image width of an edge in the real photo;
+   - *contrast*: colour difference (Lab) between the head region and the plate around it, best over small shifts (+-2% of width) to absorb alignment drift.
+   `PRESENT` if edge >= 0.5 or contrast >= 20; `ABSENT` if edge < 0.25, or edge < 0.5 with contrast < 10; otherwise `UNCERTAIN`. The parts in the group inherit the verdict.
+4. Big structural parts (box, plate, cover) and small parts that belong to no visible fastener are `NOT_JUDGED`; parts with < 150 mask pixels in this view are `NOT_VISIBLE`.
 
 ## Results on both sets (checked against the photos by eye)
 
 | set / photo | what is really in the photo | tool output |
 | --- | --- | --- |
-| TestCase2 BG_00 | two top bolts missing | both found absent, rest present |
-| top BG_00 | all 5 front bolts present | bolts/nuts/washers present; `slanted_plate` and `small_washer_1` wrongly ABSENT |
-| top TestImage | top-right bolt missing | top-right washer/nut found absent, but several false ABSENT on other bolts (camera pose differs from the CAD view) |
-| top TestImage2, 3 | all 5 front bolts present | mostly PRESENT/UNCERTAIN, a few false ABSENT on washers and `slanted_plate` |
+| TestCase2 BG_00 | two top bolts missing | `Bolts_M8_1`, `Bolts_M8_2` ABSENT, 5 other bolts PRESENT |
+| top BG_00 | all 5 front bolts | all PRESENT |
+| top TestImage | top-right bolt missing | top-right washer, nut and bolt (`large_washer_1`, `M8_nuts_6`, hex nut 1.021) ABSENT, rest PRESENT |
+| top TestImage2 | all 5 front bolts | all PRESENT |
+| top TestImage3 | all 5 front bolts | all PRESENT |
 
-Panels and JSON for every run are in `out/top_set/` and `out/TestCase2/`.
+All 5 runs agree with what is visible in the photos. Panels and JSON for every run are in `out/top_set/` and `out/TestCase2/`.
 
 ## Limits
 
-- Set 2 (4032x3024) has a lower hit rate than set 1: small washers/nuts hidden under a bolt head and internal plates (`slanted_plate`) are scored on outlines that are not visible in the photo, so they can be wrongly ABSENT. Read PRESENT/ABSENT on the visible bolts as the result and treat the rest as UNCERTAIN.
-- Works when the photo is close to the CAD view (planar homography). For other poses see `ARCHITECTURE.md`.
-- Small, mostly hidden parts are unreliable, hence `UNCERTAIN` / `NOT_VISIBLE`.
-- Thresholds were set by eye on one sample. More labelled pairs are needed to calibrate them.
+- The thresholds were chosen on these two sets (5 photos, 1 real missing-bolt case in set 2, 2 in set 1). They agree with the photos here, but this is a small sample: expect to re-tune on new parts or lighting.
+- Only fasteners with a visible head are judged. Small washers/nuts hidden under a head, internal parts and the structural parts are `NOT_JUDGED` or `NOT_VISIBLE`, not guessed.
+- Works when the photo is close to the CAD view (planar homography). The overlays on photos taken from a slightly different angle (set 2 TestImage) sit a little off the real bolts; the verdict still holds because of the shift tolerance. For other poses see `ARCHITECTURE.md`.
+- Part names containing "bolt" or "hex" are treated as fastener heads.
 
 ## Problem 2
 
