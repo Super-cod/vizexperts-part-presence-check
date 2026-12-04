@@ -1,0 +1,249 @@
+[
+  {
+    "name": "side_cover",
+    "stencil": 1,
+    "cad_pixels": 4501,
+    "score": 0.809,
+    "median_edge_dist_px": 5.4,
+    "status": "PRESENT"
+  },
+  {
+    "name": "box",
+    "stencil": 2,
+    "cad_pixels": 2814373,
+    "score": 0.67,
+    "median_edge_dist_px": 8.0,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "slanted_plate",
+    "stencil": 3,
+    "cad_pixels": 362,
+    "score": 0.359,
+    "median_edge_dist_px": 23.4,
+    "status": "ABSENT"
+  },
+  {
+    "name": "small_washer_2",
+    "stencil": 4,
+    "cad_pixels": 728,
+    "score": 0.493,
+    "median_edge_dist_px": 14.4,
+    "status": "ABSENT"
+  },
+  {
+    "name": "small_washer_1",
+    "stencil": 5,
+    "cad_pixels": 592,
+    "score": 0.4,
+    "median_edge_dist_px": 20.0,
+    "status": "ABSENT"
+  },
+  {
+    "name": "large_washer_5",
+    "stencil": 6,
+    "cad_pixels": 14495,
+    "score": 0.494,
+    "median_edge_dist_px": 14.4,
+    "status": "ABSENT"
+  },
+  {
+    "name": "large_washer_4",
+    "stencil": 7,
+    "cad_pixels": 23803,
+    "score": 0.482,
+    "median_edge_dist_px": 15.0,
+    "status": "ABSENT"
+  },
+  {
+    "name": "large_washer_3",
+    "stencil": 8,
+    "cad_pixels": 15482,
+    "score": 0.543,
+    "median_edge_dist_px": 12.4,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "large_washer_2",
+    "stencil": 9,
+    "cad_pixels": 18512,
+    "score": 0.524,
+    "median_edge_dist_px": 13.2,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "large_washer_1",
+    "stencil": 10,
+    "cad_pixels": 27577,
+    "score": 0.514,
+    "median_edge_dist_px": 13.8,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "M10_nuts_5",
+    "stencil": 11,
+    "cad_pixels": 301,
+    "score": 0.543,
+    "median_edge_dist_px": 12.2,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "M10_nuts_4",
+    "stencil": 12,
+    "cad_pixels": 227,
+    "score": 0.573,
+    "median_edge_dist_px": 11.2,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "M10_nuts_3",
+    "stencil": 13,
+    "cad_pixels": 224,
+    "score": 0.6,
+    "median_edge_dist_px": 10.6,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "M10_nuts_2",
+    "stencil": 14,
+    "cad_pixels": 71,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "M10_nuts_1",
+    "stencil": 15,
+    "cad_pixels": 131,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "M8_nuts_3",
+    "stencil": 16,
+    "cad_pixels": 7697,
+    "score": 0.654,
+    "median_edge_dist_px": 8.6,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "M8_nuts_6",
+    "stencil": 17,
+    "cad_pixels": 325,
+    "score": 0.402,
+    "median_edge_dist_px": 16.4,
+    "status": "ABSENT"
+  },
+  {
+    "name": "M8_nuts_5",
+    "stencil": 18,
+    "cad_pixels": 133,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "M8_nuts_4",
+    "stencil": 19,
+    "cad_pixels": 87,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "M8_nuts_1",
+    "stencil": 20,
+    "cad_pixels": 414,
+    "score": 0.603,
+    "median_edge_dist_px": 10.2,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "M8_nuts_2",
+    "stencil": 21,
+    "cad_pixels": 104,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+    "stencil": 22,
+    "cad_pixels": 24806,
+    "score": 0.481,
+    "median_edge_dist_px": 15.0,
+    "status": "ABSENT"
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+    "stencil": 23,
+    "cad_pixels": 26850,
+    "score": 0.78,
+    "median_edge_dist_px": 6.0,
+    "status": "PRESENT"
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+    "stencil": 24,
+    "cad_pixels": 36491,
+    "score": 0.504,
+    "median_edge_dist_px": 14.0,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+    "stencil": 25,
+    "cad_pixels": 29437,
+    "score": 0.52,
+    "median_edge_dist_px": 12.8,
+    "status": "UNCERTAIN"
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+    "stencil": 26,
+    "cad_pixels": 20218,
+    "score": 0.798,
+    "median_edge_dist_px": 5.0,
+    "status": "PRESENT"
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+    "stencil": 27,
+    "cad_pixels": 2742,
+    "score": 1.0,
+    "median_edge_dist_px": 2.8,
+    "status": "PRESENT"
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+    "stencil": 28,
+    "cad_pixels": 22,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+    "stencil": 29,
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+    "stencil": 30,
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+    "stencil": 31,
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
+  },
+  {
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+    "stencil": 32,
+    "cad_pixels": 6143,
+    "score": 0.526,
+    "median_edge_dist_px": 13.0,
+    "status": "UNCERTAIN"
+  }
+]
