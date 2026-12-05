@@ -31,7 +31,9 @@ The two sets have different `0000.json` / mask files, so keep each set in its ow
 Pass the real photo, CAD, mask and JSON of the *same* set, in that order.
 Python 3.8+ with OpenCV and NumPy. On a laptop CPU a run takes about 10 s and 350 MB RAM
 for the 2902x2176 set, about 20 s and 650 MB for the 4032x3024 set. Results are
-deterministic: the same inputs give byte-identical outputs.
+deterministic: the same inputs and library versions give byte-identical outputs
+(across OpenCV 4.11 / NumPy 1.26 and OpenCV 4.14 / NumPy 2.4 the verdicts are the same and
+scores differ by < 0.005).
 
 Outputs:
 
