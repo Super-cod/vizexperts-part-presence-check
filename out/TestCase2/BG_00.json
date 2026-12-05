@@ -9,7 +9,7 @@
   {
     "name": "Side cover-1",
     "stencil": 2,
-    "cad_pixels": 533153,
+    "cad_pixels": 535111,
     "status": "NOT_JUDGED",
     "score": null,
     "note": "structural part or hidden behind/under a fastener"
@@ -101,10 +101,10 @@
   {
     "name": "Bolts_M10_5",
     "stencil": 15,
-    "cad_pixels": 3849,
+    "cad_pixels": 4006,
     "fastener": "Bolts_M10_5",
-    "score": 0.937,
-    "contrast": 89.3,
+    "score": 0.971,
+    "contrast": 80.0,
     "status": "PRESENT"
   },
   {
@@ -131,10 +131,10 @@
   {
     "name": "Bolts_M10_1",
     "stencil": 19,
-    "cad_pixels": 4533,
+    "cad_pixels": 4611,
     "fastener": "Bolts_M10_1",
-    "score": 0.955,
-    "contrast": 73.7,
+    "score": 0.681,
+    "contrast": 76.5,
     "status": "PRESENT"
   },
   {
@@ -196,43 +196,43 @@
   {
     "name": "Bolts_M8_4",
     "stencil": 28,
-    "cad_pixels": 11477,
+    "cad_pixels": 11727,
     "fastener": "Bolts_M8_4",
-    "score": 0.948,
-    "contrast": 36.2,
+    "score": 1.0,
+    "contrast": 36.5,
     "status": "PRESENT"
   },
   {
     "name": "Bolts_M8_3",
     "stencil": 29,
-    "cad_pixels": 11451,
+    "cad_pixels": 11376,
     "fastener": "Bolts_M8_3",
-    "score": 0.997,
-    "contrast": 36.3,
+    "score": 0.856,
+    "contrast": 36.7,
     "status": "PRESENT"
   },
   {
     "name": "Bolts_M8_2",
     "stencil": 30,
-    "cad_pixels": 11884,
+    "cad_pixels": 11945,
     "fastener": "Bolts_M8_2",
-    "score": 0.452,
-    "contrast": 8.1,
+    "score": 0.421,
+    "contrast": 8.0,
     "status": "ABSENT"
   },
   {
     "name": "Bolts_M8_1",
     "stencil": 31,
-    "cad_pixels": 12316,
+    "cad_pixels": 12164,
     "fastener": "Bolts_M8_1",
-    "score": 0.052,
-    "contrast": 7.0,
+    "score": 0.087,
+    "contrast": 6.9,
     "status": "ABSENT"
   },
   {
     "name": "Box",
     "stencil": 32,
-    "cad_pixels": 1649831,
+    "cad_pixels": 1656213,
     "status": "NOT_JUDGED",
     "score": null,
     "note": "structural part or hidden behind/under a fastener"

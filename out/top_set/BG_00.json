@@ -9,7 +9,7 @@
   {
     "name": "box",
     "stencil": 2,
-    "cad_pixels": 2824050,
+    "cad_pixels": 2741048,
     "status": "NOT_JUDGED",
     "score": null,
     "note": "structural part or hidden behind/under a fastener"
@@ -38,46 +38,46 @@
   {
     "name": "large_washer_5",
     "stencil": 6,
-    "cad_pixels": 15635,
+    "cad_pixels": 14275,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.018",
-    "score": 0.774,
-    "contrast": 41.5,
+    "score": 0.636,
+    "contrast": 25.5,
     "status": "PRESENT"
   },
   {
     "name": "large_washer_4",
     "stencil": 7,
-    "cad_pixels": 26004,
+    "cad_pixels": 25955,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.017",
-    "score": 0.585,
-    "contrast": 24.6,
+    "score": 0.411,
+    "contrast": 24.5,
     "status": "PRESENT"
   },
   {
     "name": "large_washer_3",
     "stencil": 8,
-    "cad_pixels": 14377,
+    "cad_pixels": 12835,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.019",
-    "score": 0.577,
-    "contrast": 30.6,
+    "score": 0.65,
+    "contrast": 27.2,
     "status": "PRESENT"
   },
   {
     "name": "large_washer_2",
     "stencil": 9,
-    "cad_pixels": 18518,
+    "cad_pixels": 17527,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.020",
-    "score": 0.715,
-    "contrast": 29.7,
+    "score": 0.635,
+    "contrast": 30.6,
     "status": "PRESENT"
   },
   {
     "name": "large_washer_1",
     "stencil": 10,
-    "cad_pixels": 24718,
+    "cad_pixels": 24022,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.021",
-    "score": 0.688,
-    "contrast": 34.9,
+    "score": 0.79,
+    "contrast": 35.0,
     "status": "PRESENT"
   },
   {
@@ -118,7 +118,7 @@
   {
     "name": "M8_nuts_3",
     "stencil": 16,
-    "cad_pixels": 6636,
+    "cad_pixels": 6684,
     "status": "NOT_JUDGED",
     "score": null,
     "note": "structural part or hidden behind/under a fastener"
@@ -161,55 +161,55 @@
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
     "stencil": 22,
-    "cad_pixels": 23320,
+    "cad_pixels": 20758,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.019",
-    "score": 0.577,
-    "contrast": 30.6,
+    "score": 0.65,
+    "contrast": 27.2,
     "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
     "stencil": 23,
-    "cad_pixels": 27279,
+    "cad_pixels": 25435,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.020",
-    "score": 0.715,
-    "contrast": 29.7,
+    "score": 0.635,
+    "contrast": 30.6,
     "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
     "stencil": 24,
-    "cad_pixels": 32574,
+    "cad_pixels": 31469,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.021",
-    "score": 0.688,
-    "contrast": 34.9,
+    "score": 0.79,
+    "contrast": 35.0,
     "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
     "stencil": 25,
-    "cad_pixels": 32558,
+    "cad_pixels": 32306,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.017",
-    "score": 0.585,
-    "contrast": 24.6,
+    "score": 0.411,
+    "contrast": 24.5,
     "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
     "stencil": 26,
-    "cad_pixels": 22673,
+    "cad_pixels": 20609,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.018",
-    "score": 0.774,
-    "contrast": 41.5,
+    "score": 0.636,
+    "contrast": 25.5,
     "status": "PRESENT"
   },
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
     "stencil": 27,
-    "cad_pixels": 3150,
+    "cad_pixels": 3171,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.003",
-    "score": 0.997,
-    "contrast": 121.4,
+    "score": 1.0,
+    "contrast": 128.2,
     "status": "PRESENT"
   },
   {
@@ -243,10 +243,10 @@
   {
     "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
     "stencil": 32,
-    "cad_pixels": 5707,
+    "cad_pixels": 5693,
     "fastener": "hex nut style 1 gradeab_iso-7_BRep_1.028",
-    "score": 0.743,
-    "contrast": 48.5,
+    "score": 0.624,
+    "contrast": 50.6,
     "status": "PRESENT"
   }
 ]

@@ -1,16 +1,14 @@
 """Present / absent part detection: real photo vs CAD render + stencil mask.
 
-Pipeline
-  1. Align the CAD view (and its mask) to the real photo with a homography
-     (ECC on gradient images, coarse-to-fine).
-  2. For every part in the JSON, take its mask region (dilated a little to
-     tolerate residual misalignment) and compare it with a ring around it:
-       - texture : gradient energy inside the region vs the parent surface
-       - contrast: colour / brightness difference inside vs ring
-     A fastener that is mounted changes the local appearance of the
-     surface a lot. A missing one leaves a bare hole or flat surface.
-  3. Parts with (almost) no pixels in the CAD view are reported as
-     NOT_VISIBLE, we cannot judge them from this camera angle.
+Pipeline (see README for details)
+  1. Load the inputs and drop the anti-aliased fringe from the stencil mask.
+  2. Align the CAD render (and its mask) to the real photo: exhaustive
+     scale + shift search, then a guarded ECC affine refinement.
+  3. Group parts into fasteners (a visible bolt / nut head plus the washers
+     and nuts under it) and judge each fastener once from edge support of
+     its head outline and colour contrast against the plate.
+  4. Parts too small in this view are NOT_VISIBLE; structural parts and
+     parts hidden under no visible head are NOT_JUDGED.
 """
 import json
 import cv2
@@ -19,22 +17,33 @@ import numpy as np
 MIN_PIXELS = 150  # smaller regions cannot be judged reliably
 
 
+def _read(path, flags):
+    img = cv2.imread(path, flags)
+    if img is None:
+        raise FileNotFoundError(f"cannot read image: {path}")
+    return img
+
+
 def load_pair(real_path, cad_path, mask_path, json_path):
-    real = cv2.imread(real_path, cv2.IMREAD_COLOR)
-    cad = cv2.imread(cad_path, cv2.IMREAD_UNCHANGED)
-    if cad.shape[2] == 4:  # drop alpha, keep black background
+    real = _read(real_path, cv2.IMREAD_COLOR)
+    cad = _read(cad_path, cv2.IMREAD_UNCHANGED)
+    if cad.ndim == 2:
+        cad = cv2.cvtColor(cad, cv2.COLOR_GRAY2BGR)
+    elif cad.shape[2] == 4:  # drop alpha, keep black background
         a = cad[..., 3:4] / 255.0
         cad = (cad[..., :3] * a).astype(np.uint8)
-    mask = cv2.imread(mask_path, cv2.IMREAD_UNCHANGED)
+    mask = _read(mask_path, cv2.IMREAD_UNCHANGED)
     mask = mask.max(axis=2) if mask.ndim == 3 else mask  # id sits in one colour channel
     mask = clean_mask(mask)
-    meta = json.load(open(json_path))
+    with open(json_path) as f:
+        meta = json.load(f)
     parts = list(meta.values())[0] if isinstance(meta, dict) else meta
     if isinstance(parts, dict):
         parts = [{"Name": k, "StencilValue": v} for k, v in parts.items()]
     h, w = real.shape[:2]
     if cad.shape[:2] != (h, w):
         cad = cv2.resize(cad, (w, h), interpolation=cv2.INTER_AREA)
+    if mask.shape[:2] != (h, w):
         mask = cv2.resize(mask, (w, h), interpolation=cv2.INTER_NEAREST)
     return real, cad, mask, parts
 
@@ -71,20 +80,78 @@ def _grad(img, scale):
     return m / (m.max() + 1e-6)
 
 
-def align(real, cad, mask):
-    """Warp CAD + mask onto the real photo. Returns warped cad, mask, H."""
+def _zncc(a, b):
+    a = a - a.mean()
+    b = b - b.mean()
+    return float((a * b).sum() / (np.sqrt((a * a).sum() * (b * b).sum()) + 1e-9))
+
+
+def _sane(M):
+    """Reject flips, collapses and wild scales: the photo is taken roughly
+    from the CAD camera, so the warp must stay close to a similarity."""
+    sv = np.linalg.svd(M[:2, :2], compute_uv=False)
+    return np.linalg.det(M[:2, :2]) > 0 and 0.7 < sv[1] and sv[0] < 1.4 and sv[0] / sv[1] < 1.3
+
+
+def align(real, cad, mask, max_shift=0.08, scales=np.linspace(0.85, 1.15, 13)):
+    """Warp CAD + mask onto the real photo. Returns warped cad, mask, H.
+
+    H maps real-photo pixels to CAD pixels. Deterministic two-step fit on
+    blurred gradient images:
+      1. exhaustive search over scale (about the image centre) and shift,
+         scored by normalised cross-correlation;
+      2. ECC affine refinement at two resolutions, kept only when it raises
+         the correlation and the warp stays sane.
+    """
     h, w = real.shape[:2]
-    H = np.eye(3, dtype=np.float32)
-    for scale in (0.1, 0.2, 0.35):
+    s0 = 0.1
+    A, B = _grad(real, s0), _grad(cad, s0)
+    hs, ws = A.shape
+    c = np.array([ws / 2.0, hs / 2.0])
+    r = int(max_shift * ws)
+    Ap = cv2.copyMakeBorder(A, r, r, r, r, cv2.BORDER_CONSTANT, value=0)
+    best = (-2.0, None)
+    for sc in scales:
+        Ms = np.float32([[sc, 0, c[0] * (1 - sc)], [0, sc, c[1] * (1 - sc)]])
+        Bs = cv2.warpAffine(B, Ms, (ws, hs))
+        res = cv2.matchTemplate(Ap, Bs, cv2.TM_CCOEFF_NORMED)
+        _, val, _, (dx, dy) = cv2.minMaxLoc(res)
+        if val > best[0]:
+            d = np.array([dx - r, dy - r], dtype=np.float64)
+            # real x  <->  cad  c + (x - d - c) / sc
+            best = (val, np.array([[1 / sc, 0, c[0] - (d[0] + c[0]) / sc],
+                                   [0, 1 / sc, c[1] - (d[1] + c[1]) / sc],
+                                   [0, 0, 1]]))
+    M = best[1]  # in s0 coordinates
+
+    for scale in (0.1, 0.2):
         a, b = _grad(real, scale), _grad(cad, scale)
-        S = np.diag([scale, scale, 1]).astype(np.float32)
-        Hs = S @ H @ np.linalg.inv(S)
+        S = np.diag([scale / s0, scale / s0, 1.0])
+        Ms = S @ M @ np.linalg.inv(S)
+        flags = cv2.INTER_LINEAR + cv2.WARP_INVERSE_MAP
+        cur = _zncc(a, cv2.warpAffine(b, Ms[:2].astype(np.float32), a.shape[::-1], flags=flags))
+        threads = cv2.getNumThreads()
+        cv2.setNumThreads(1)  # multi-threaded ECC is not bit-for-bit repeatable
         try:
-            crit = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6)
-            _, Hs = cv2.findTransformECC(a, b, Hs, cv2.MOTION_HOMOGRAPHY, crit, None, 5)
-            H = np.linalg.inv(S) @ Hs @ S
+            crit = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 500, 1e-9)
+            _, W = cv2.findTransformECC(a, b, Ms[:2].astype(np.float32), cv2.MOTION_AFFINE,
+                                        crit, None, 5)
+            Wn = np.vstack([W.astype(np.float64), [0, 0, 1]])
+            new = _zncc(a, cv2.warpAffine(b, W, a.shape[::-1], flags=flags))
+            if new > cur and _sane(Wn):
+                Ms = Wn
         except cv2.error:
             pass
+        finally:
+            cv2.setNumThreads(threads)
+        M, s0 = Ms, scale  # M is now in this scale's pixel coordinates
+    S = np.diag([1 / s0, 1 / s0, 1.0])
+    H = S @ M @ np.linalg.inv(S)
+    # OpenCV's ECC jitters in the last float digits; round so that the warped
+    # mask (nearest neighbour) and every score are the same run after run.
+    H[:2, :2] = np.round(H[:2, :2], 5)
+    H[:2, 2] = np.round(H[:2, 2], 2)
+    H = H.astype(np.float32)
     flags = cv2.WARP_INVERSE_MAP
     cad_w = cv2.warpPerspective(cad, H, (w, h), flags=cv2.INTER_LINEAR + flags)
     mask_w = cv2.warpPerspective(mask, H, (w, h), flags=cv2.INTER_NEAREST + flags)
@@ -98,41 +165,8 @@ def edge_map(real):
     return cv2.Canny(g, max(10, 0.1 * med), max(30, 0.35 * med))
 
 
-def analyse(real, mask_w, parts, tol_frac=0.0035, present_thr=0.70, absent_thr=0.5):
-    """Score = share of the part's CAD outline that lies within `tol` px of a
-    real edge. A mounted part draws its outline into the photo; a missing one
-    leaves a bare surface or a hole, so the outline has no edge support.
-    """
-    edges = edge_map(real)
-    dist = cv2.distanceTransform((edges == 0).astype(np.uint8), cv2.DIST_L2, 5)
-    tol = max(4.0, tol_frac * real.shape[1])
-    results = []
-    for p in parts:
-        sid, name = p["StencilValue"], p["Name"]
-        base = (mask_w == sid).astype(np.uint8)
-        n = int(base.sum())
-        r = {"name": name, "stencil": sid, "cad_pixels": n}
-        if n < MIN_PIXELS:
-            r.update(status="NOT_VISIBLE", score=None)
-            results.append(r)
-            continue
-        outline = cv2.morphologyEx(base, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
-        d = dist[outline]
-        score = float((d < tol).mean())
-        if score >= present_thr:
-            status = "PRESENT"
-        elif score < absent_thr:
-            status = "ABSENT"
-        else:
-            status = "UNCERTAIN"
-        r.update(score=round(score, 3), median_edge_dist_px=round(float(np.median(d)), 1),
-                 status=status)
-        results.append(r)
-    return results
-
-
 # ---------------------------------------------------------------------------
-# Fastener-level judgement (used by run.py)
+# Fastener-level judgement
 #
 # A bolt is drawn as several CAD parts (head/nut, washer, small nuts) stacked at
 # one position. Many of them are hidden under the head or behind the plate, so
@@ -159,6 +193,21 @@ def _contrast(lab, ins, ring, shift_r, step):
             b = lab[np.clip(yr + dy, 0, h - 1), np.clip(xr + dx, 0, w - 1)].mean(0)
             best = max(best, float(np.linalg.norm(a - b)))
     return best
+
+
+def _dilate_local(m8, size):
+    """Elliptic dilation of a small blob, done only around its bounding box
+    (same result as dilating the whole image, much faster)."""
+    out = np.zeros(m8.shape, bool)
+    ys, xs = np.nonzero(m8)
+    if len(xs) == 0:
+        return out
+    r = size // 2 + 1
+    y0, y1 = max(ys.min() - r, 0), min(ys.max() + r + 1, m8.shape[0])
+    x0, x1 = max(xs.min() - r, 0), min(xs.max() + r + 1, m8.shape[1])
+    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
+    out[y0:y1, x0:x1] = cv2.dilate(m8[y0:y1, x0:x1], ker) > 0
+    return out
 
 
 def analyse_fasteners(real, mask_w, parts, present_edge=0.5, absent_edge=0.25,
@@ -188,9 +237,7 @@ def analyse_fasteners(real, mask_w, parts, present_edge=0.5, absent_edge=0.25,
     for sid, v in seeds.items():
         m8 = v["m"].astype(np.uint8)
         k = int(np.sqrt(v["n"]) * 0.25) | 1
-        e = cv2.getStructuringElement
-        ring = ((cv2.dilate(m8, e(cv2.MORPH_ELLIPSE, (2 * k + 41, 2 * k + 41))) > 0)
-                & (cv2.dilate(m8, e(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))) == 0)
+        ring = (_dilate_local(m8, 2 * k + 41) & ~_dilate_local(m8, 2 * k + 1)
                 & (mask_w > 0))
         ins = cv2.erode(m8, np.ones((5, 5), np.uint8)) > 0
         if ins.sum() < 30:
