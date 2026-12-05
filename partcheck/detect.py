@@ -27,6 +27,7 @@ def load_pair(real_path, cad_path, mask_path, json_path):
         cad = (cad[..., :3] * a).astype(np.uint8)
     mask = cv2.imread(mask_path, cv2.IMREAD_UNCHANGED)
     mask = mask.max(axis=2) if mask.ndim == 3 else mask  # id sits in one colour channel
+    mask = clean_mask(mask)
     meta = json.load(open(json_path))
     parts = list(meta.values())[0] if isinstance(meta, dict) else meta
     if isinstance(parts, dict):
@@ -36,6 +37,28 @@ def load_pair(real_path, cad_path, mask_path, json_path):
         cad = cv2.resize(cad, (w, h), interpolation=cv2.INTER_AREA)
         mask = cv2.resize(mask, (w, h), interpolation=cv2.INTER_NEAREST)
     return real, cad, mask, parts
+
+
+def clean_mask(mask):
+    """Drop anti-aliasing fringe from the stencil mask.
+
+    The renderer blends ids along part borders, so a 1-2 px ring between
+    part 31 and part 2 gets value ~16, which is the id of a different part.
+    Those rings have no pixel whose 3x3 neighbourhood is all one id. Keep only
+    the connected pieces of each id that contain such an interior pixel; the
+    rest becomes background (0).
+    """
+    k = np.ones((3, 3), np.uint8)
+    interior = (cv2.erode(mask, k) == mask) & (cv2.dilate(mask, k) == mask)
+    out = np.zeros_like(mask)
+    for v in np.unique(mask):
+        if v == 0:
+            continue
+        m = (mask == v).astype(np.uint8)
+        _, cc = cv2.connectedComponents(m, connectivity=8)
+        keep = np.unique(cc[interior & (m > 0)])
+        out[np.isin(cc, keep[keep > 0])] = v
+    return out
 
 
 def _grad(img, scale):
@@ -177,9 +200,14 @@ def analyse_fasteners(real, mask_w, parts, present_edge=0.5, absent_edge=0.25,
         contrast = _contrast(lab, ins, ring, int(0.02 * w), max(2, int(0.005 * w)))
         outline = cv2.morphologyEx(m8, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
         edge = float((dist[outline] < tol).mean())
-        if edge >= present_edge or contrast >= present_contrast:
+        # Edge support goes first: an empty hole also differs in colour from
+        # the plate, so contrast alone must not overrule a head outline that
+        # has almost no edges in the photo.
+        if edge < absent_edge:
+            st = "ABSENT"
+        elif edge >= present_edge or contrast >= present_contrast:
             st = "PRESENT"
-        elif edge < absent_edge or (edge < present_edge and contrast < absent_contrast):
+        elif contrast < absent_contrast:
             st = "ABSENT"
         else:
             st = "UNCERTAIN"

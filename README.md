@@ -42,21 +42,22 @@ Outputs:
 
 ## Method
 
-1. **Align** the CAD view and its mask to the real photo with a homography (ECC on gradient images, coarse to fine). The warped mask now says where each part should be in the real photo.
-2. **Group parts into fasteners.** A bolt is several CAD parts stacked at one spot (bolt/hex-nut head, washer, small nuts), and most of them are hidden under the head. Every bolt or hex-nut part with a visible head (>= 1500 px) is one fastener; the washers and nuts sitting under its head belong to it.
-3. **Judge each fastener once**, using two signals on its head region:
+1. **Clean the mask.** The renderer anti-aliases part borders, so a 1-2 px ring between two parts gets an in-between value that is the id of some *other* part (e.g. `Bolts_M8_1` = 31 on plate = 2 gives 16 = `Bolts_M10_4`). Only connected pieces of an id that contain a pixel with a uniform 3x3 neighbourhood are kept; the fringe becomes background.
+2. **Align** the CAD view and its mask to the real photo with a homography (ECC on gradient images, coarse to fine). The warped mask now says where each part should be in the real photo.
+3. **Group parts into fasteners.** A bolt is several CAD parts stacked at one spot (bolt/hex-nut head, washer, small nuts), and most of them are hidden under the head. Every bolt or hex-nut part with a visible head (>= 1500 px) is one fastener; the washers and nuts sitting under its head belong to it.
+4. **Judge each fastener once**, using two signals on its head region:
    - *edge support*: share of the head outline that lies within 0.35% of the image width of an edge in the real photo;
    - *contrast*: colour difference (Lab) between the head region and the plate around it, best over small shifts (+-2% of width) to absorb alignment drift.
-   `PRESENT` if edge >= 0.5 or contrast >= 20; `ABSENT` if edge < 0.25, or edge < 0.5 with contrast < 10; otherwise `UNCERTAIN`. The parts in the group inherit the verdict.
-4. Big structural parts (box, plate, cover) and small parts that belong to no visible fastener are `NOT_JUDGED`; parts with < 150 mask pixels in this view are `NOT_VISIBLE`.
+   `ABSENT` if edge < 0.25 (checked first: an empty hole also differs in colour from the plate, so contrast must not overrule a head outline with no edges); else `PRESENT` if edge >= 0.5 or contrast >= 20; else `ABSENT` if contrast < 10; otherwise `UNCERTAIN`. The parts in the group inherit the verdict.
+5. Big structural parts (box, plate, cover) and small parts that belong to no visible fastener are `NOT_JUDGED`; parts with < 150 mask pixels in this view are `NOT_VISIBLE`.
 
 ## Results on both sets (checked against the photos by eye)
 
 | set / photo | what is really in the photo | tool output |
 | --- | --- | --- |
-| TestCase2 BG_00 | two top bolts missing | `Bolts_M8_1`, `Bolts_M8_2` ABSENT, 5 other bolts PRESENT |
+| TestCase2 BG_00 | two top bolts missing | `Bolts_M8_1`, `Bolts_M8_2` ABSENT, 4 visible bolts PRESENT |
 | top BG_00 | all 5 front bolts | all PRESENT |
-| top TestImage | top-right bolt missing | top-right washer, nut and bolt (`large_washer_1`, `M8_nuts_6`, hex nut 1.021) ABSENT, rest PRESENT |
+| top TestImage | top-right bolt missing | top-right washer and bolt (`large_washer_1`, hex nut 1.021) ABSENT, rest PRESENT |
 | top TestImage2 | all 5 front bolts | all PRESENT |
 | top TestImage3 | all 5 front bolts | all PRESENT |
 

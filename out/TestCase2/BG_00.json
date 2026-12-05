@@ -9,7 +9,7 @@
   {
     "name": "Side cover-1",
     "stencil": 2,
-    "cad_pixels": 533154,
+    "cad_pixels": 533153,
     "status": "NOT_JUDGED",
     "score": null,
     "note": "structural part or hidden behind/under a fastener"
@@ -24,14 +24,14 @@
   {
     "name": "Large_washer-3",
     "stencil": 4,
-    "cad_pixels": 38,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
   {
     "name": "Large_washer-4",
     "stencil": 5,
-    "cad_pixels": 36,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
@@ -45,25 +45,23 @@
   {
     "name": "Large_washer-1",
     "stencil": 7,
-    "cad_pixels": 55,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
   {
     "name": "Small_Washer_2",
     "stencil": 8,
-    "cad_pixels": 1481,
-    "status": "NOT_JUDGED",
-    "score": null,
-    "note": "structural part or hidden behind/under a fastener"
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
   },
   {
     "name": "Small_Washer_1",
     "stencil": 9,
-    "cad_pixels": 983,
-    "status": "NOT_JUDGED",
-    "score": null,
-    "note": "structural part or hidden behind/under a fastener"
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
   },
   {
     "name": "Nuts_M10_5",
@@ -75,7 +73,7 @@
   {
     "name": "Nuts_M10_4",
     "stencil": 11,
-    "cad_pixels": 22,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
@@ -96,35 +94,32 @@
   {
     "name": "Nuts_M10_1",
     "stencil": 14,
-    "cad_pixels": 58,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
   {
     "name": "Bolts_M10_5",
     "stencil": 15,
-    "cad_pixels": 4055,
+    "cad_pixels": 3849,
     "fastener": "Bolts_M10_5",
-    "score": 0.971,
-    "contrast": 87.1,
+    "score": 0.937,
+    "contrast": 89.3,
     "status": "PRESENT"
   },
   {
     "name": "Bolts_M10_4",
     "stencil": 16,
-    "cad_pixels": 1720,
-    "fastener": "Bolts_M10_4",
-    "score": 0.804,
-    "contrast": 45.8,
-    "status": "PRESENT"
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
   },
   {
     "name": "Bolts_M10_3",
     "stencil": 17,
-    "cad_pixels": 776,
-    "status": "NOT_JUDGED",
-    "score": null,
-    "note": "structural part or hidden behind/under a fastener"
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
   },
   {
     "name": "Bolts_M10_2",
@@ -136,10 +131,10 @@
   {
     "name": "Bolts_M10_1",
     "stencil": 19,
-    "cad_pixels": 4569,
+    "cad_pixels": 4533,
     "fastener": "Bolts_M10_1",
-    "score": 0.962,
-    "contrast": 69.3,
+    "score": 0.955,
+    "contrast": 73.7,
     "status": "PRESENT"
   },
   {
@@ -152,36 +147,35 @@
   {
     "name": "Nuts_M8_5",
     "stencil": 21,
-    "cad_pixels": 63,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
   {
     "name": "Nuts_M8_4",
     "stencil": 22,
-    "cad_pixels": 118,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
   {
     "name": "Nuts_M8_3",
     "stencil": 23,
-    "cad_pixels": 125,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
   {
     "name": "Nuts_M8_2",
     "stencil": 24,
-    "cad_pixels": 2222,
-    "status": "NOT_JUDGED",
-    "score": null,
-    "note": "structural part or hidden behind/under a fastener"
+    "cad_pixels": 0,
+    "status": "NOT_VISIBLE",
+    "score": null
   },
   {
     "name": "Nuts_M8_1",
     "stencil": 25,
-    "cad_pixels": 30,
+    "cad_pixels": 0,
     "status": "NOT_VISIBLE",
     "score": null
   },
@@ -202,19 +196,19 @@
   {
     "name": "Bolts_M8_4",
     "stencil": 28,
-    "cad_pixels": 11512,
+    "cad_pixels": 11477,
     "fastener": "Bolts_M8_4",
-    "score": 0.955,
-    "contrast": 29.0,
+    "score": 0.948,
+    "contrast": 36.2,
     "status": "PRESENT"
   },
   {
     "name": "Bolts_M8_3",
     "stencil": 29,
-    "cad_pixels": 11487,
+    "cad_pixels": 11451,
     "fastener": "Bolts_M8_3",
-    "score": 0.981,
-    "contrast": 32.5,
+    "score": 0.997,
+    "contrast": 36.3,
     "status": "PRESENT"
   },
   {
@@ -222,7 +216,7 @@
     "stencil": 30,
     "cad_pixels": 11884,
     "fastener": "Bolts_M8_2",
-    "score": 0.453,
+    "score": 0.452,
     "contrast": 8.1,
     "status": "ABSENT"
   },
@@ -238,7 +232,7 @@
   {
     "name": "Box",
     "stencil": 32,
-    "cad_pixels": 1649830,
+    "cad_pixels": 1649831,
     "status": "NOT_JUDGED",
     "score": null,
     "note": "structural part or hidden behind/under a fastener"
